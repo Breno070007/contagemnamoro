@@ -1,0 +1,166 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Contagem Regressiva - Aniversário de Namoro</title>
+    
+    <!-- Opção 1: Favicon com emoji de coração (funciona em navegadores modernos) -->
+    <link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>❤️</text></svg>">
+    
+    <!-- Opção 2: Favicon com imagem de coração de domínio público (backup) -->
+    <link rel="icon" type="image/png" href="https://www.publicdomainpictures.net/pictures/40000/velka/heart-14.png">
+    
+    <style>
+        body {
+            margin: 0;
+            padding: 0;
+            font-family: 'Arial', sans-serif;
+            color: #ffffff;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            height: 100vh;
+            background-image: url('https://www.publicdomainpictures.net/pictures/40000/velka/love-13579019626oj.jpg');
+            background-size: cover;
+            background-position: center;
+            position: relative;
+            overflow: hidden;
+        }
+
+        body::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background-color: rgba(0, 0, 0, 0.6); /* Sobreposição escura para melhor leitura */
+            z-index: 0;
+        }
+        
+        .container {
+            position: relative;
+            z-index: 1;
+            text-align: center;
+            padding: 2rem;
+            background-color: rgba(10, 10, 10, 0.7);
+            border-radius: 10px;
+            box-shadow: 0 0 20px rgba(255, 0, 0, 0.3);
+            max-width: 800px;
+            width: 90%;
+        }
+        h1 {
+            color: #ff5722;
+            font-size: 2.5rem;
+            margin-bottom: 1rem;
+            text-shadow: 0 0 10px rgba(255, 87, 34, 0.7);
+        }
+        .countdown {
+            display: flex;
+            justify-content: center;
+            flex-wrap: wrap;
+            margin: 2rem 0;
+        }
+        .countdown-item {
+            margin: 0 1rem;
+            min-width: 100px;
+        }
+        .countdown-number {
+            font-size: 3rem;
+            font-weight: bold;
+            background: linear-gradient(45deg, #ff5722, #ff9800);
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+            text-shadow: 0 0 10px rgba(255, 87, 34, 0.3);
+        }
+        .countdown-label {
+            font-size: 1rem;
+            text-transform: uppercase;
+            color: #cccccc;
+        }
+        .message {
+            font-size: 1.2rem;
+            margin-top: 2rem;
+            color: #ff9800;
+            font-weight: bold;
+        }
+        footer {
+            margin-top: 2rem;
+            color: #777;
+            font-size: 0.9rem;
+        }
+        @media (max-width: 768px) {
+            .countdown-item {
+                margin: 0 0.5rem;
+                min-width: 70px;
+            }
+            .countdown-number {
+                font-size: 2rem;
+            }
+            h1 {
+                font-size: 1.8rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>Contagem Regressiva <br>Ansioso para renovar mais um ano de filmes e risadas juntos</h1>
+        <div class="countdown">
+            <div class="countdown-item">
+                <div class="countdown-number" id="days">00</div>
+                <div class="countdown-label">Dias</div>
+            </div>
+            <div class="countdown-item">
+                <div class="countdown-number" id="hours">00</div>
+                <div class="countdown-label">Horas</div>
+            </div>
+            <div class="countdown-item">
+                <div class="countdown-number" id="minutes">00</div>
+                <div class="countdown-label">Minutos</div>
+            </div>
+            <div class="countdown-item">
+                <div class="countdown-number" id="seconds">00</div>
+                <div class="countdown-label">Segundos</div>
+            </div>
+        </div>
+        <div class="message" id="message">A contagem para mais um ano juntos está oficialmente ativada!</div>
+        <footer>
+            Aniversário de Namoro © 2025
+        </footer>
+    </div>
+    <script>
+        // Data alvo: 30 de outubro de 2025
+        const targetDate = new Date('October 30, 2025 00:00:00').getTime();
+        // Atualizar o contador a cada segundo
+        const countdown = setInterval(function() {
+            // Data e hora atual
+            const now = new Date().getTime();
+            // Diferença entre a data alvo e agora
+            const difference = targetDate - now;
+            // Cálculos de tempo
+            const days = Math.floor(difference / (1000 * 60 * 60 * 24));
+            const hours = Math.floor((difference % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60));
+            const minutes = Math.floor((difference % (1000 * 60 * 60)) / (1000 * 60));
+            const seconds = Math.floor((difference % (1000 * 60)) / 1000);
+            // Atualizar os elementos HTML
+            document.getElementById('days').innerHTML = days.toString().padStart(2, '0');
+            document.getElementById('hours').innerHTML = hours.toString().padStart(2, '0');
+            document.getElementById('minutes').innerHTML = minutes.toString().padStart(2, '0');
+            document.getElementById('seconds').innerHTML = seconds.toString().padStart(2, '0');
+            // Se a contagem regressiva terminar
+            if (difference < 0) {
+                clearInterval(countdown);
+                document.getElementById('days').innerHTML = '00';
+                document.getElementById('hours').innerHTML = '00';
+                document.getElementById('minutes').innerHTML = '00';
+                document.getElementById('seconds').innerHTML = '00';
+                document.getElementById('message').innerHTML = 'Feliz aniversário de namoro! Nosso amor continua...';
+            }
+        }, 1000);
+    </script>
+</body>
+</html>
